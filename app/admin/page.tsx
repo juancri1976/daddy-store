@@ -413,6 +413,8 @@ export default function AdminDashboard() {
                     <option>Seguridad</option>
                     <option>Audio</option>
                     <option>Accesorios</option>
+                    <option>Gaming</option>
+    
                   </select>
                 </div>
                 <div>

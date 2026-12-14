@@ -42,6 +42,9 @@ export default function Navbar() {
           <Link href="/accesorios" className="hover:text-accent transition-colors">
             ACCESORIOS
           </Link>
+          <Link href="/servicio-tecnico" className="hover:text-accent transition-colors">
+            SERVICIO TÉCNICO
+          </Link>
         </nav>
 
         {/* ICONOS DE ACCIÓN */}
