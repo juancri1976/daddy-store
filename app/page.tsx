@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 //import Navbar from "@/components/Navbar"; // <-- IMPORTACIÓN CLAVE DEL NAVBAR ACTUALIZADO
-import PromoBanner from "@/components/PromoBanner";
+//import PromoBanner from "@/components/PromoBanner";
 //import Hero from "@/components/Hero";
 import ProductCard from "@/components/ProductCard";
 import { supabase } from "@/lib/supabase";
@@ -41,7 +41,7 @@ export default function Home() {
       {/* 1. RENDERIZAMOS EL NAVBAR ACTUALIZADO (El que tiene la lupa) */}
 
       {/* 2. INYECTAMOS EL BANNER PUBLICITARIO ACÁ */}
-      <PromoBanner />
+      <Hero />
 
       {/* 2. RENDERIZAMOS EL HERO */}
       

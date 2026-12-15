@@ -1,60 +1,111 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image"; 
-import { ArrowRight } from "lucide-react";
+import { Gift, Sparkles, ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative w-full min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden bg-[#F4F4F5]">
+    <section className="relative w-full min-h-[82vh] md:min-h-[88vh] bg-[#0A0A0A] text-white flex items-center overflow-hidden border-b border-white/10">
       
-      {/* Resplandor de fondo vinculado a la campaña activa (ahora más sutil para fondo claro) */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[600px] bg-accent/20 blur-[120px] rounded-full"></div>
+      {/* 1. IMAGEN DE FONDO (tecnohero.png) */}
+      <img
+        src="/tecnohero.png"
+        alt="DADDY - Tecnología, Conectividad y Seguridad"
+        className="absolute inset-0 w-full h-full object-cover object-center z-0 scale-[1.01]"
+      />
+
+      {/* Degradados oscuros para que el texto se lea impecable */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/30 z-0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/50 z-0" />
+
+      {/* 2. DETALLES NAVIDEÑOS SUPERIORES (Guirnalda fina de luces cálidas) */}
+      <div className="absolute top-0 left-0 right-0 z-20 pointer-events-none overflow-hidden">
+        {/* Cable sutil */}
+        <svg
+          viewBox="0 0 1200 40"
+          preserveAspectRatio="none"
+          className="w-full h-8 md:h-10 opacity-75"
+        >
+          <path
+            d="M0,4 Q150,32 300,6 T600,6 T900,6 T1200,6"
+            fill="none"
+            stroke="rgba(255,255,255,0.2)"
+            strokeWidth="1.5"
+          />
+        </svg>
+
+        {/* Lucecitas titilando */}
+        <div className="absolute top-2 inset-x-0 flex justify-around px-6">
+          {[
+            "bg-amber-300 shadow-[0_0_12px_#fcd34d]",
+            "bg-red-500 shadow-[0_0_12px_#ef4444]",
+            "bg-white shadow-[0_0_12px_#ffffff]",
+            "bg-amber-300 shadow-[0_0_12px_#fcd34d]",
+            "bg-red-500 shadow-[0_0_12px_#ef4444]",
+            "bg-white shadow-[0_0_12px_#ffffff]",
+            "bg-amber-300 shadow-[0_0_12px_#fcd34d]",
+            "bg-red-500 shadow-[0_0_12px_#ef4444]",
+          ].map((estilo, i) => (
+            <span
+              key={i}
+              className={`w-2 h-2 rounded-full animate-pulse ${estilo}`}
+              style={{
+                animationDelay: `${i * 250}ms`,
+                marginTop: i % 2 === 0 ? "4px" : "14px",
+              }}
+            />
+          ))}
+        </div>
       </div>
 
-      <div className="container relative z-10 mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-12 py-12">
-        
-        {/* BLOQUE DE TEXTO */}
-        <div className="flex-1 space-y-8 text-center md:text-left">
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-black">
-            El futuro en <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-gray-600">
-              tus manos.
-            </span>
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-xl font-light mx-auto md:mx-0">
-            Descubrí la nueva línea de smartphones y smartwatches premium. Rendimiento extremo, diseño absoluto.
-          </p>
+      {/* Destellos suaves flotantes (efecto nieve minimalista) */}
+      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+        <span className="absolute top-[18%] left-[12%] w-1.5 h-1.5 bg-white/50 rounded-full animate-ping" style={{ animationDuration: "4s" }} />
+        <span className="absolute top-[28%] right-[22%] w-1 h-1 bg-amber-200/70 rounded-full animate-pulse" />
+        <span className="absolute top-[14%] right-[38%] w-1.5 h-1.5 bg-white/40 rounded-full animate-pulse" />
+        <span className="absolute bottom-[25%] right-[15%] w-1.5 h-1.5 bg-amber-300/50 rounded-full animate-ping" style={{ animationDuration: "5s" }} />
+      </div>
+
+      {/* 3. CONTENIDO PRINCIPAL */}
+      <div className="relative z-20 max-w-7xl mx-auto px-6 py-24 md:py-32 w-full">
+        <div className="max-w-2xl">
           
-          <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
-            <Link 
-              href="/catalogo" 
-              className="group flex items-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-semibold rounded-full hover:opacity-90 transition-all shadow-lg"
+          {/* Badge Navideño sutil */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 backdrop-blur-md text-xs font-bold uppercase tracking-widest text-red-200 mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            Edición Especial Navidad
+          </div>
+
+          {/* Título Principal */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter leading-[1.06] text-white mb-5 drop-shadow-lg">
+            Tecnología, Conectividad y Seguridad.
+          </h1>
+
+          {/* Bajada */}
+          <p className="text-lg md:text-2xl text-gray-300 font-light tracking-tight mb-10">
+            Todo en un solo lugar.
+          </p>
+
+          {/* Botones de Acción */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <Link
+              href="/catalogo"
+              className="group inline-flex items-center justify-center gap-3 bg-[#E60000] hover:bg-red-700 text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-[0_0_25px_rgba(230,0,0,0.45)] hover:shadow-[0_0_35px_rgba(230,0,0,0.65)] hover:-translate-y-0.5 text-base"
             >
-              Comprar ahora
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <Gift className="w-5 h-5 text-amber-300 group-hover:scale-110 transition-transform" />
+              Promo navideña
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
-            <Link 
-              href="/lanzamientos" 
-              className="px-8 py-4 border border-gray-300 text-gray-800 font-medium rounded-full hover:bg-gray-200 transition-all"
+
+            <Link
+              href="/catalogo"
+              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-xl border border-white/20 transition-colors text-base"
             >
-              Ver lanzamientos
+              Ver catálogo
             </Link>
           </div>
-        </div>
 
-        {/* IMAGEN DEL PRODUCTO */}
-        <div className="flex-1 w-full flex justify-center md:justify-end relative">
-          <div className="relative w-72 h-96 md:w-96 md:h-[500px] animate-float">
-            <Image 
-              src="/tecno.png"
-              alt="Producto Destacado"
-              fill
-              className="object-contain drop-shadow-2xl" 
-              priority 
-            />
-          </div>
         </div>
-
       </div>
     </section>
   );

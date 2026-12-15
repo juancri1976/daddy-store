@@ -9,7 +9,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "DADDY | Luxury Tech Retail",
+  title: "DADDY | Tecnología, Conectividad y Seguridad",
   description: "Tecnología de alta gama, celulares, Starlink y más.",
 };
 
