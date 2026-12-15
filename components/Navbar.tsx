@@ -26,26 +26,26 @@ export default function Navbar() {
         </Link>
 
         {/* MENÚ DE NAVEGACIÓN (Desktop) */}
-        <nav className="hidden md:flex gap-8 text-sm font-medium text-gray-400">
-          <Link href="/celulares" className="hover:text-accent transition-colors">
-            CELULARES
-          </Link>
-          <Link href="/audio" className="hover:text-accent transition-colors">
-            AUDIO
-          </Link>
-          <Link href="/smartwatches" className="hover:text-accent transition-colors">
-            SEGURIDAD
-          </Link>
-          <Link href="/gaming" className="hover:text-accent transition-colors">
-            GAMING
-          </Link>
-          <Link href="/accesorios" className="hover:text-accent transition-colors">
-            ACCESORIOS
-          </Link>
-          <Link href="/servicio-tecnico" className="hover:text-accent transition-colors">
-            SERVICIO TÉCNICO
-          </Link>
-        </nav>
+        <nav className="hidden md:flex gap-6 lg:gap-8 text-sm font-medium text-gray-400">
+  <Link href="/categoria/celulares" className="hover:text-accent transition-colors">
+    CELULARES
+  </Link>
+  <Link href="/categoria/audio" className="hover:text-accent transition-colors">
+    AUDIO
+  </Link>
+  <Link href="/categoria/seguridad" className="hover:text-accent transition-colors">
+    SEGURIDAD
+  </Link>
+  <Link href="/categoria/gaming" className="hover:text-accent transition-colors">
+    GAMING
+  </Link>
+  <Link href="/categoria/accesorios" className="hover:text-accent transition-colors">
+    ACCESORIOS
+  </Link>
+  <Link href="/servicio-tecnico" className="hover:text-accent transition-colors">
+    SERVICIO TÉCNICO
+  </Link>
+</nav>
 
         {/* ICONOS DE ACCIÓN */}
         <div className="flex items-center gap-6">
